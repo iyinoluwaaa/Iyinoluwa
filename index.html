@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cinematic films, photography and visual storytelling by Your Name.">
+<title>Your Name — Visual Storyteller</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--bg:#10100f;--panel:#171715;--text:#f0eee8;--muted:#a19e94;--line:rgba(240,238,232,.16);--accent:#c6a77a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:absolute;top:0;left:0;width:100%;z-index:5;padding:0 max(24px,calc((100vw - 1160px)/2));background:linear-gradient(180deg,rgba(0,0,0,.4),transparent)}
+.brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}.navlinks{display:flex;gap:32px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ddd9cf}.navlinks a:hover,.textlink:hover{color:var(--accent)}
+.menu{display:none;background:none;border:0;color:white;font:inherit;font-size:24px}
+.hero{min-height:790px;height:100svh;max-height:980px;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:radial-gradient(ellipse at 68% 32%,#4a473d 0%,#282721 27%,#151512 58%,#10100f 82%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,8,.78),rgba(9,9,8,.14) 75%),linear-gradient(0deg,#10100f 0%,transparent 55%);z-index:1}
+.hero-art{position:absolute;inset:0;background:linear-gradient(125deg,transparent 30%,rgba(190,166,124,.12) 48%,transparent 65%),radial-gradient(ellipse at 72% 45%,rgba(208,190,154,.16),transparent 38%);opacity:.9}
+.hero-content{position:relative;z-index:2;padding-bottom:110px;width:min(1160px,calc(100% - 48px));margin:0 auto}
+.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(58px,9vw,124px);line-height:.96;letter-spacing:-.045em;margin:0 0 28px;max-width:800px}
+h1 em{font-weight:400;color:#c9b99f}
+.hero-copy{font-size:15px;line-height:1.8;color:#d0cdc4;max-width:420px;margin:0 0 34px}
+.cta{display:inline-flex;align-items:center;gap:24px;border:1px solid rgba(240,238,232,.5);padding:15px 20px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}.cta:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.hero-note{position:absolute;right:24px;bottom:112px;z-index:2;color:#c4c0b5;font-size:9px;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl}
+section{padding:120px 0}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:30px}.kicker{color:var(--accent);font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,62px);font-weight:400;letter-spacing:-.035em;margin:0;line-height:1.08}
+.section-intro{max-width:340px;color:var(--muted);font-size:13px;line-height:1.8}
+.films{background:#151513}.film-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.film-card{position:relative;min-height:440px;overflow:hidden;background:#26251f;isolation:isolate}
+.film-card:nth-child(2){margin-top:100px;min-height:340px}
+.film-card:before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .7s;background:var(--scene)}
+.film-card:hover:before{transform:scale(1.045)}
+.scene-one{--scene:linear-gradient(155deg,transparent 25%,rgba(0,0,0,.1)),radial-gradient(ellipse at 70% 30%,#aaa18c 0%,#5b5b4c 18%,transparent 42%),linear-gradient(130deg,#353c37,#171d1a 52%,#090b0a)}
+.scene-two{--scene:radial-gradient(ellipse at 45% 28%,#a28c70 0%,#655641 15%,transparent 42%),linear-gradient(135deg,#49443b,#24251f 58%,#11120f)}
+.scene-three{--scene:radial-gradient(ellipse at 75% 35%,#9a8b72 0%,#50483c 20%,transparent 45%),linear-gradient(120deg,#343b3c,#171a1a 60%,#0d0e0e)}
+.film-card:nth-child(3){min-height:330px}
+.film-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent 60%)}
+.film-info{position:absolute;z-index:1;bottom:26px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:end}
+.film-info small{display:block;color:#d2c4ac;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.film-info h3{font-family:'Playfair Display',serif;font-size:30px;font-weight:400;margin:0}
+.play{width:42px;height:42px;border:1px solid rgba(255,255,255,.65);border-radius:50%;display:grid;place-items:center;font-size:12px}
+.film-caption{font-size:10px;color:var(--muted);margin-top:12px;letter-spacing:.08em;text-transform:uppercase}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.portrait{height:570px;position:relative;background:radial-gradient(ellipse at 48% 32%,#77705f 0%,#3a3931 24%,transparent 54%),linear-gradient(145deg,#34342d,#171815 70%);overflow:hidden}
+.portrait:after{content:"";position:absolute;inset:12% 18% 0;background:linear-gradient(150deg,rgba(208,190,154,.16),transparent 60%);clip-path:polygon(35% 0,68% 4%,84% 35%,100% 100%,0 100%,16% 35%)}
+.about-copy p{font-size:14px;line-height:2;color:var(--muted);max-width:470px}.about-copy .lead{font-family:'Playfair Display',serif;font-size:28px;line-height:1.45;color:var(--text);margin:28px 0}
+.services{background:#171715}.service-list{border-top:1px solid var(--line)}.service{display:grid;grid-template-columns:70px 1fr 1.1fr auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}.service-num{color:var(--accent);font-size:11px}.service h3{font-family:'Playfair Display',serif;font-weight:400;font-size:26px;margin:0}.service p{color:var(--muted);font-size:12px;line-height:1.8;margin:0;max-width:370px}.price{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d8d1c4;white-space:nowrap}
+.contact{padding:140px 0 90px;text-align:center}.contact h2{font-size:clamp(48px,8vw,92px);max-width:850px;margin:0 auto 28px}.contact p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 auto 34px;max-width:430px}.contact .cta{margin-bottom:72px}
+footer{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.social{display:flex;gap:24px}
+@media(max-width:700px){nav{height:70px}.navlinks{display:none;position:absolute;top:69px;left:0;right:0;background:#141412;padding:24px;flex-direction:column;gap:22px}.navlinks.open{display:flex}.menu{display:block}.hero{min-height:720px}.hero-content{padding-bottom:100px}.hero-note{display:none}section{padding:82px 0}.section-top{display:block}.section-intro{margin-top:20px}.film-grid{grid-template-columns:1fr}.film-card,.film-card:nth-child(2),.film-card:nth-child(3){min-height:360px;margin:0}.about{grid-template-columns:1fr;gap:38px}.portrait{height:420px;order:2}.service{grid-template-columns:34px 1fr auto;gap:12px}.service p{grid-column:2/4;grid-row:2}.service h3{font-size:22px}.price{font-size:9px}.contact{padding:100px 0 65px}footer{flex-direction:column;align-items:center;text-align:center}.social{gap:18px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#home">YOUR NAME <span style="color:var(--accent)">/</span> VISUALS</a>
+  <div class="navlinks" id="navlinks"><a href="#films">Films</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  <button class="menu" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+</nav>
+<header class="hero" id="home">
+  <div class="hero-art"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Independent filmmaker · Photographer</div>
+    <h1>Stories worth<br><em>remembering.</em></h1>
+    <p class="hero-copy">I create thoughtful films and photographs that hold onto the feeling of a moment — honest, atmospheric, and made to last.</p>
+    <a class="cta" href="#films">Explore selected work <span>↘</span></a>
+  </div>
+  <div class="hero-note">A collection of moments · 2026—2027</div>
+</header>
+
+<main>
+<section class="films" id="films">
+  <div class="wrap">
+    <div class="section-top"><div><div class="kicker">01 / Selected work</div><h2>Frames &amp; feelings.</h2></div><p class="section-intro">A selection of visual stories, personal projects and moments seen through my lens.</p></div>
+    <div class="film-grid">
+      <article><a class="film-card scene-one" href="#contact" aria-label="View film project"><div class="film-info"><div><small>Documentary · 2026</small><h3>The quiet in between</h3></div><span class="play">↗</span></div></a><div class="film-caption">01 — Personal documentary</div></article>
+      <article><a class="film-card scene-two" href="#contact" aria-label="View film project"><div class="film-info"><div><small>Travel film · 2026</small><h3>Somewhere, slowly</h3></div><span class="play">↗</span></div></a><div class="film-caption">02 — Places &amp; people</div></article>
+      <article><a class="film-card scene-three" href="#contact" aria-label="View film project"><div class="film-info"><div><small>Visual diary · 2025</small><h3>Ordinary light</h3></div><span class="play">↗</span></div></a><div class="film-caption">03 — A study of everyday life</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait" role="img" aria-label="Abstract cinematic portrait placeholder"></div>
+    <div class="about-copy"><div class="kicker">02 / Behind the lens</div><h2>Making room<br>for the <em>real.</em></h2><p class="lead">“The most meaningful stories are often found in the details we almost overlook.”</p><p>I'm Your Name — a photographer and filmmaker drawn to atmosphere, human connection and the beauty of everyday life. My approach is intentional and collaborative: listen first, observe closely, and create work that feels true to the people and places in front of the camera.</p><a class="cta" href="#contact">Let's make something <span>↗</span></a></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-top"><div><div class="kicker">03 / What I do</div><h2>Made with intention.</h2></div><p class="section-intro">From the first conversation to the final frame, each project is shaped around its story.</p></div>
+    <div class="service-list">
+      <div class="service"><span class="service-num">01</span><h3>Filming &amp; editing</h3><p>Short films, event highlights, brand stories and documentary-style videos.</p><span class="price">From €75</span></div>
+      <div class="service"><span class="service-num">02</span><h3>Video editing</h3><p>Thoughtful post-production for your existing footage, with a cinematic finish.</p><span class="price">From €35</span></div>
+      <div class="service"><span class="service-num">03</span><h3>Photography</h3><p>Portraits, creative sessions and visual stories for people, places and brands.</p><span class="price">Enquire</span></div>
+    </div>
+    <p style="font-size:10px;color:var(--muted);margin-top:20px">Starting prices are indicative. Every project is quoted according to its scope and needs.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap"><div class="kicker">04 / Your story starts here</div><h2>Have something<br><em>in mind?</em></h2><p>Have a project, an idea, or simply want to talk through a possibility? I'd love to hear from you.</p><a class="cta" href="mailto:hello@yourname.com">Start a conversation <span>↗</span></a></div>
+</section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> Your Name · Made with intention</span><div class="social"><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="mailto:hello@yourname.com">Email ↗</a></div><a href="#home">Back to top ↑</a></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));</script>
+</body>
+</html>
